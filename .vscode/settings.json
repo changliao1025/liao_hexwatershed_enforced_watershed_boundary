@@ -1,4 +1,4 @@
-{    
+{
     "files.watcherExclude": {
         "**/build/**": true,
         "**/dist/**": true,
@@ -6,7 +6,7 @@
         "**/data/**": true,
         "**/scratch/**": true,
         "**/output/**": true
-    },   
+    },
     "git.autofetch": false,
     "git.decorations.enabled": false,
 }
