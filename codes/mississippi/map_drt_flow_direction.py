@@ -14,10 +14,10 @@ from pyearth.system.define_global_variables import slash
 sPath_project = "/qfs/people/liao313/workspace/python/liao-etal_2023_mosart_joh"
 sys.path.append(sPath_project)
 from pyearth.gis.gdal.read.vector.gdal_get_vector_extent import gdal_get_vector_extent
-from pyearth.visual.map.vector.map_multiple_vector_files import (
+from pyearthviz.map.vector.map_multiple_vector_files import (
     map_multiple_vector_files,
 )
-from pyearth.visual.map.vector.map_vector_polyline_file import map_vector_polyline_file
+from pyearthviz.map.vector.map_vector_polyline_file import map_vector_polyline_file
 
 
 def map_drt_flow_direction(

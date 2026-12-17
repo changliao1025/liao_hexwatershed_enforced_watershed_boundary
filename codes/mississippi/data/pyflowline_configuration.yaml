@@ -1,0 +1,38 @@
+workflow:
+  model: pyflowline
+  mesh_type: mpas
+  case_index: 1
+  date: '20261217'
+  job: pyflowline
+resolutions:
+  degree: 0.5
+  meter: 5000.0
+  accumulation_threshold: 100000.0
+  small_river: 10000.0
+region:
+  name: susquehanna
+  bbox:
+    left: -180.0
+    right: 180.0
+    bottom: -90.0
+    top: 90.0
+flags:
+  create_mesh: true
+  save_mesh: true
+  simplification: true
+  intersect: true
+  flowline: true
+  resample_method: 1
+  global: false
+  multiple_outlet: false
+  elevation_profile: true
+  stream_burning_topology: true
+  save_elevation: true
+  use_mesh_dem: false
+paths:
+  workspace_input: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/input
+  workspace_output: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data
+  dem: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/input/dem_ext.tif
+  spatial_reference: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/input/boundary_proj.shp
+  mesh_netcdf: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/input/lnd_cull_mesh.nc
+  basins: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/pyflowline_configuration_basins.yaml

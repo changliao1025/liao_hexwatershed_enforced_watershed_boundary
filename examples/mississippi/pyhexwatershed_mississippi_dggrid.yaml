@@ -1,0 +1,56 @@
+# ==============================================================================
+# PyHexWatershed Case Specification: Mississippi DGGRID Mesh (YAML)
+# ==============================================================================
+# ISEA3H DGGRID mesh configuration for the Mississippi River basin with
+# stream burning and enforced watershed boundary.
+# ==============================================================================
+
+workflow:
+  model: pyhexwatershed
+  mesh_type: dggrid
+  dggrid_type: ISEA3H
+  case_index: 1
+  date: "20250101"
+  job: hex
+  region: mississippi
+
+resolutions:
+  degree: 5000.0
+  meter: 5000.0
+  resolution_index: 10
+
+region:
+  name: mississippi
+  bbox:
+    left: -125.0
+    right: -66.0
+    bottom: 24.0
+    top: 50.0
+  outlet:
+    longitude: -89.26249
+    latitude: 29.10721
+
+flags:
+  create_mesh: true
+  save_mesh: true
+  mesh_boundary: true
+  simplification: true
+  intersect: true
+  flowline: true
+  use_mesh_dem: false
+  global: false
+  multiple_outlet: false
+  run_jigsaw: false
+  rotation: false
+  stream_burning_topology: true
+  force_watershed_boundary: true
+  elevation_profile: false
+
+paths:
+  workspace_data: /people/liao313/data
+  workspace_output: /compyfs/liao313/04model/pyhexwatershed/mississippi
+  workspace_project: /hexwatershed/mississippi
+  workspace_bin: /people/liao313/bin
+  mesh_boundary: /qfs/people/liao313/data/hexwatershed/mississippi/vector/mississippi_boundary.geojson
+  dem: /compyfs/liao313/00raw/hydrology/hydroshed/hydroshed/dem/na_dem_3s.tif
+  basins: ./pyhexwatershed_mississippi_basins.yaml

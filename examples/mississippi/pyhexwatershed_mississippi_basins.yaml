@@ -1,0 +1,22 @@
+# ==============================================================================
+# PyHexWatershed Basin Specification: Mississippi River Basin (YAML)
+# ==============================================================================
+# Defines the outlet location, flowline inputs, flags, and thresholds for the
+# Mississippi River basin simulation.
+# ==============================================================================
+
+- id: 1
+  outlet:
+    longitude: -89.26249
+    latitude: 29.10721
+  accumulation_threshold: 100000.0
+  small_river_threshold: 10000.0
+  flags:
+    dam: 0
+    debug: 1
+    disconnected: 0
+  paths:
+    dam: /qfs/people/liao313/data/hexwatershed/susquehanna/auxiliary/ICoM_dams.csv
+    flowline_filter: /qfs/people/liao313/data/hexwatershed/mississippi/vector/flowline_hydroshed_simplified_1.0E4.geojson
+    flowline_raw: /qfs/people/liao313/data/hexwatershed/susquehanna/vector/hydrology/allflowline.shp
+    flowline_topo: /qfs/people/liao313/data/hexwatershed/susquehanna/auxiliary/flowline.csv

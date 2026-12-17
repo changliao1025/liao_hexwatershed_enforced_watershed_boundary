@@ -1,0 +1,32 @@
+================================================================================
+River Network Simplification Log
+Generated: 2026-12-17 22:42:59
+================================================================================
+
+Input file: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/mississippi_rivers_opt1.geojson
+Output file: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/mississippi_rivers_opt1_simplified.geojson
+Distance tolerance: 10000.00 m
+Drainage area threshold: 1.00e+10 m²
+Number of largest basins requested: 1
+Number of largest basins available: 1
+================================================================================
+
+Basin    River Name                               Drainage Area (km²)  Drainage Area (m²)
+--------------------------------------------------------------------------------
+0001     River_70814357                           3179496.00           3.18e+12
+
+================================================================================
+Summary
+================================================================================
+Total number of outlet flowlines: 1
+Number of largest basins requested: 1
+Number of largest basins logged: 1
+Total flowlines in simplified network: 157
+Flowlines in 1 largest basins: 157
+
+Output files:
+  - All basins: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/mississippi_rivers_opt1_simplified.geojson
+  - 1 largest basins combined: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/mississippi_rivers_opt1_simplified_largest.geojson
+
+Logfile saved to: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/mississippi_rivers_opt1_simplified_rivers_log.txt
+================================================================================
