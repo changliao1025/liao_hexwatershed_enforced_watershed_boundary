@@ -17,6 +17,14 @@
     disconnected: false                         # Preserve disconnected reaches
   paths:
     dam: ""                                     # Dam points dataset (optional)
-    flowline_filter: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
-    flowline_raw: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+    flowline_filter:
+      Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+      Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
+      Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+      default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
+    flowline_raw:
+      Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+      Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
+      Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+      default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
     flowline_topo: ""                           # River topology table (optional)

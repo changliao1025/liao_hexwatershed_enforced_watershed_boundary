@@ -57,41 +57,65 @@ flags:
 paths:
   workspace_input:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
+    Linux: /public/home/liaochang/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
     default: /public/home/liaochang/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
   workspace_output:
     Darwin: /Users/changliao/scratch/04model/pyflowline/mississippi
+    Linux: /data2/share/liaochang/04model/pyflowline/mississippi
+    Windows: C:/scratch/04model/pyflowline/mississippi
     default: /data2/share/liaochang/04model/pyflowline/mississippi
   mesh_boundary:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
   mesh_netcdf:
     Darwin: /Users/changliao/scratch/04model/pyearthmesh/mississippi/mpas20261218004/out/invert_mesh.nc
+    Linux: ./invert_mesh.nc
+    Windows: ./invert_mesh.nc
     default: ./invert_mesh.nc
   dem: ""
   spatial_reference:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    Linux: ./watershed_boundary/watershed_boundary.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     default: ./watershed_boundary/watershed_boundary.geojson
   basins: ./pyflowline_mississippi_basins.yaml  # Child basin specification file
   river_network_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
   river_network_raster:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/river_network_mask.tif
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/river_network_mask.tif
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/river_network_mask.tif
     default: /public/home/liaochang/data/hexwatershed/mississippi/raster/river_network_mask.tif
   coastline_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/land_ocean_mask_wo_island_merged.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/land_ocean_mask_wo_island_merged.geojson
   coastline_raster:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/land_ocean_mask_wo_island.tif
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
     default: /public/home/liaochang/data/hexwatershed/mississippi/raster/land_ocean_mask_wo_island.tif
   watershed_boundary_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
   watershed_boundary_raster:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary_mask.tif
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/watershed_boundary_mask.tif
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary_mask.tif
     default: /public/home/liaochang/data/hexwatershed/mississippi/raster/watershed_boundary_mask.tif
   region_geometry:
     Darwin: /Users/changliao/data/hexwatershed/global/vector/region.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
+    Windows: C:/data/hexwatershed/global/vector/region.geojson
     default: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
 
 # Backend tuning parameters and spacing field flags for JIGSAW
