@@ -173,3 +173,6 @@ retired/
 
 # Geospatial data files
 *.geojson
+*.tif
+*.tiff
+*.parquet
