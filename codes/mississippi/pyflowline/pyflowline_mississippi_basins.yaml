@@ -1,0 +1,22 @@
+# ==============================================================================
+# PyFlowline Basin Specification: Mississippi River Basin (YAML)
+# ==============================================================================
+# Defines the outlet location, flowline sources, and pruning thresholds for
+# PyFlowline river simplification before mesh generation.
+# ==============================================================================
+
+- id: 1                                         # Basin unique identifier
+  outlet:
+    longitude: -89.25                           # Outlet longitude in decimal degrees
+    latitude: 29.15                             # Outlet latitude in decimal degrees
+  accumulation_threshold: 100000.0              # Upstream drainage area threshold
+  small_river_threshold: 5000.0                 # River reach length threshold for pruning (m)
+  flags:
+    dam: false                                  # Include dam locations
+    debug: true                                 # Diagnostic output flag
+    disconnected: false                         # Preserve disconnected reaches
+  paths:
+    dam: ""                                     # Dam points dataset (optional)
+    flowline_filter: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+    flowline_raw: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+    flowline_topo: ""                           # River topology table (optional)
