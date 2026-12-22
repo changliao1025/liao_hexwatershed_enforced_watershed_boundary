@@ -84,6 +84,11 @@ paths:
     Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
     default: ./watershed_boundary/watershed_boundary.geojson
   dam_vector: ""
+  naturalearth_land:
+    Darwin: /Users/changliao/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.parquet
+    Linux: /public/home/liaochang/data/hexwatershed/global/vector/naturalearth_land.geojson
+    Windows: D:/data/modeldata/hexwatershed/global/vector/naturalearth_land.geojson
+    default: ./data/naturalearth_land.geojson
 
 # Backend tuning parameters and spacing field flags for JIGSAW
 jigsaw:

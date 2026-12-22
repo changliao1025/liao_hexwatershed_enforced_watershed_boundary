@@ -8,7 +8,7 @@
 workflow:
   model: pyflowline                             # Model engine: pyflowline
   mesh_type: mpas                               # Target mesh family: mpas
-  case_index: 1                                 # Simulation run index
+  case_index: 4                                 # Simulation run index
   date: "20261220"                              # Simulation date (YYYYMMDD)
   job: mpas                                     # Job name
   region: mississippi                           # Study region name
@@ -117,6 +117,11 @@ paths:
     Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
     Windows: C:/data/hexwatershed/global/vector/region.geojson
     default: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
+  naturalearth_land:
+    Darwin: /Users/changliao/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.parquet
+    Linux: /public/home/liaochang/data/hexwatershed/global/vector/naturalearth_land.geojson
+    Windows: D:/data/modeldata/hexwatershed/global/vector/naturalearth_land.geojson
+    default: ./data/naturalearth_land.geojson
 
 # Backend tuning parameters and spacing field flags for JIGSAW
 jigsaw:
@@ -126,6 +131,11 @@ jigsaw:
   slurm: cpu_single                               # SLURM partition or queue name
   ncolumn_space: 3600                             # Spacing raster longitudinal grid cells (0.1 deg)
   nrow_space: 1800                                # Spacing raster latitudinal grid cells (0.1 deg)
+  dhdx_lim: 0.12                                  # Smooth spacing gradient |dH/dx| (default 0.25)
+  optm_iter: 64                                   # Mesh optimization iterations (default 32)
+  optm_qlim: 0.95                                 # Mesh quality limit
+  optm_qtol: 1.0e-5                               # Optimization convergence tolerance
+  hfun_hmin: 2.0                                  # Minimum spacing floor (km) to prevent tiny/zero-length edges
   iFlag_geom: true                                # Build boundary geometry file (.msh)
   iFlag_spac: true                                # Build spacing field raster (.msh)
   iFlag_spac_ocean: true                          # Apply ocean spacing constraint
