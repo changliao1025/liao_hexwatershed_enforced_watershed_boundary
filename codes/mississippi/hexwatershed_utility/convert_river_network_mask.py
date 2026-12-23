@@ -25,7 +25,7 @@ def main() -> None:
 
     dResolution_x_in = 30.0 / 3600.0 * river_network_km
     print(f"Resolution: {dResolution_x_in}")
-    dResolution_x_in = 1 / 8.0 * river_network_km
+    # dResolution_x_in = 1 / 8.0 * river_network_km
     print(f"Resolution: {dResolution_x_in}")
     dResolution_y_in = dResolution_x_in
     convert_vector_to_global_raster(

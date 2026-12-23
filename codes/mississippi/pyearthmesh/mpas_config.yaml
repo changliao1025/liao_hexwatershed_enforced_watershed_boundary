@@ -11,7 +11,7 @@
 workflow:
   date: "20261218"                                # Simulation / run date (YYYYMMDD)
   mesh_type: mpas                                 # Target mesh family (MPAS / JIGSAW)
-  case_index: 4                                   # Case index number
+  case_index: 6                                   # Case index number
   model: jigsaw                                   # Core mesh generation backend
   debug: true                                     # Enable verbose diagnostic logging
   largest_outlets: 1                             # Retain top N largest basin outlets
@@ -22,7 +22,7 @@ resolutions:
   ocean_km: 100                                   # Coarse open ocean resolution
   land_km: 30.0                                   # Base land surface resolution
   river_network_km: 5                             # Refined river corridor resolution
-  coastline_km: 10                                # Near-shore transition resolution
+  coastline_km: 5                                # Near-shore transition resolution
   lake_boundary_km: 10                             # Lake perimeter refinement
   watershed_boundary_km: 10                        # Watershed divide refinement
 
@@ -59,7 +59,7 @@ paths:
     Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
     default: ./watershed_boundary/watershed_boundary.geojson
   river_network_vector:
-    Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+    Darwin: /Users/changliao/scratch/04model/pyflowline/mississippi/pyflowline20261220005/00000001/flowline_simplified.geojson
     Linux: /public/home/liaochang/data/hexwatershed/qinghaihu/vector/flowline_hydroshed_simplified_clipped_clean.geojson
     default: ./river/mississippi_rivers_opt1_simplified.geojson
   river_network_raster:
@@ -98,7 +98,7 @@ jigsaw:
   slurm: cpu_single                               # SLURM partition or queue name
   ncolumn_space: 3600                             # Spacing raster longitudinal grid cells (0.1 deg)
   nrow_space: 1800                                # Spacing raster latitudinal grid cells (0.1 deg)
-  dhdx_lim: 0.12                                  # Smooth spacing gradient |dH/dx| (default 0.25)
+  dhdx_lim: 0.08                                  # Smooth spacing gradient |dH/dx| (default 0.25)
   optm_iter: 64                                   # Mesh optimization iterations (default 32)
   optm_qlim: 0.95                                 # Mesh quality limit
   optm_qtol: 1.0e-5                               # Optimization convergence tolerance
