@@ -46,9 +46,9 @@ flags:
 paths:
   input_workspace:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
-    Linux: /qfs/people/liao313/workspace/python/unified_land_river_mesh/data/global/input
-    Windows: D:/data/modeldata/hexwatershed
-    default: ./input
+    Linux: /public/home/liaochang/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
+    default: /public/home/liaochang/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
   output_workspace:
     Darwin: /Users/changliao/scratch/04model/pyearthmesh/mississippi
     Linux: /data2/share/liaochang/04model/pyearthmesh/mississippi
@@ -56,33 +56,46 @@ paths:
     default: ./output
   mesh_boundary:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
-    Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
-    default: ./watershed_boundary/watershed_boundary.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
   river_network_vector:
     Darwin: /Users/changliao/scratch/04model/pyflowline/mississippi/pyflowline20261220005/00000001/flowline_simplified.geojson
-    Linux: /public/home/liaochang/data/hexwatershed/qinghaihu/vector/flowline_hydroshed_simplified_clipped_clean.geojson
-    default: ./river/mississippi_rivers_opt1_simplified.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
+    default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
   river_network_raster:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/river_network_mask.tif
-    default: ./river/river_network_mask.tif
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/river_network_mask.tif
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/river_network_mask.tif
+    default: /public/home/liaochang/data/hexwatershed/mississippi/raster/river_network_mask.tif
   lake_boundary_vector: ""
   lake_boundary_raster: ""
   watershed_boundary_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
-    default: ./watershed_boundary/watershed_boundary.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
   watershed_boundary_raster:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary_mask.tif
-    default: ./watershed_boundary/watershed_boundary_mask.tif
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/watershed_boundary_mask.tif
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary_mask.tif
+    default: /public/home/liaochang/data/hexwatershed/mississippi/raster/watershed_boundary_mask.tif
   coastline_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
-    default: ./coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/land_ocean_mask_wo_island_merged.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
+    default: /public/home/liaochang/data/hexwatershed/mississippi/vector/land_ocean_mask_wo_island_merged.geojson
   coastline_raster:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
-    default: ./coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/land_ocean_mask_wo_island.tif
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
+    default: /public/home/liaochang/data/hexwatershed/mississippi/raster/land_ocean_mask_wo_island.tif
   region_geometry:
     Darwin: /Users/changliao/data/hexwatershed/global/vector/region.geojson
     Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
-    default: ./watershed_boundary/watershed_boundary.geojson
+    Windows: C:/data/hexwatershed/global/vector/region.geojson
+    default: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
   dam_vector: ""
   naturalearth_land:
     Darwin: /Users/changliao/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.parquet
@@ -111,5 +124,11 @@ jigsaw:
   iFlag_spac_river_network: true                  # Enforce river network resolution refinement
   iFlag_geom_lake_boundary: false                 # Enforce lake boundary feature constraints
   iFlag_spac_lake_boundary: false                 # Enforce lake boundary resolution refinement
+  iFlag_geom_watershed_boundary: false            # Watershed boundary geometry
   iFlag_spac_watershed_boundary: true             # Refine watershed divide boundaries
+  iFlag_geom_coastline: false                     # Coastline geometry
   iFlag_spac_coastline: true                      # Refine coastline transition zone
+  iFlag_geom_dam: false                           # Dam geometry
+  iFlag_spac_dam: false                           # Dam spacing
+  iFlag_geom_city: false                          # City geometry
+  iFlag_spac_city: false                          # City spacing
