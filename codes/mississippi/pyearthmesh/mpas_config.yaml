@@ -86,7 +86,7 @@ paths:
   dam_vector: ""
   naturalearth_land:
     Darwin: /Users/changliao/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.parquet
-    Linux: /public/home/liaochang/data/hexwatershed/global/vector/naturalearth_land.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.geojson
     Windows: D:/data/modeldata/hexwatershed/global/vector/naturalearth_land.geojson
     default: ./data/naturalearth_land.geojson
 
