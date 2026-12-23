@@ -59,10 +59,14 @@ def main() -> None:
     logger.info("   * Mesh type: %s", case.sMesh_type)
     logger.info("   * Case ID: %s", case.sCase)
     logger.info("   * Output workspace: %s", case.sWorkspace_output)
-    if case.sFilename_mpas_mesh_netcdf:
-        logger.info("   * MPAS mesh NetCDF: %s", case.sFilename_mpas_mesh_netcdf)
-    if case.sFilename_mesh_boundary:
-        logger.info("   * Mesh boundary: %s", case.sFilename_mesh_boundary)
+    sFilename_mpas_mesh_netcdf = case.pMesh_case.config.get(
+        "sFilename_mpas_mesh_netcdf"
+    )
+    if sFilename_mpas_mesh_netcdf:
+        logger.info("   * MPAS mesh NetCDF: %s", sFilename_mpas_mesh_netcdf)
+    sFilename_mesh_boundary = case.pMesh_case.config.get("sFilename_mesh_boundary")
+    if sFilename_mesh_boundary:
+        logger.info("   * Mesh boundary: %s", sFilename_mesh_boundary)
 
     # ── Step 2: Model setup ───────────────────────────────────────────────────
     logger.info("Step 2: Setting up PyFlowline model...")
