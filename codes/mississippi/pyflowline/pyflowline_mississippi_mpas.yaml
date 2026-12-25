@@ -10,7 +10,7 @@ workflow:
   model: pyflowline                             # Model engine: pyflowline
   mesh_type: mpas                               # Target mesh family: mpas
   case_index: 1                                 # Simulation run index
-  date: "20261224"                              # Simulation date (YYYYMMDD)
+  date: "20261225"                              # Simulation date (YYYYMMDD)
   job: mpas                                     # Job name
   region: mississippi                           # Study region name
   standalone: true                              # Standalone case execution
