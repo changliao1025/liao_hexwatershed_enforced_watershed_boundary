@@ -31,7 +31,7 @@ flags:
 paths:
   workspace_output:
     Darwin: /Users/changliao/scratch/04model/pyhexwatershed/mississippi
-    Linux: /data2/share/liaochang/04model/hexwatershed/mississippi
+    Linux: /data2/share/liaochang/04model/pyhexwatershed/mississippi
     Windows: C:/scratch/04model/pyhexwatershed/mississippi
     default: ./output
   hexwatershed_bin:
