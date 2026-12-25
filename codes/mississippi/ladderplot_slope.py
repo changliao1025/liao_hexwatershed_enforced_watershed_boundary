@@ -17,7 +17,7 @@ from pyearth.toolbox.reader.text_reader_string import text_reader_string
 sPath_project = "/qfs/people/liao313/workspace/python/liao-2025_flowdirection_cgs/"
 # add the project path of the pythonpath
 sys.path.append(sPath_project)
-from codes.shared.ladder_plot_xy_data import ladder_plot_xy_data
+from codes.mississippi.shared.ladder_plot_xy_data import ladder_plot_xy_data
 
 # use a global mesh id to find all downstream cells
 
