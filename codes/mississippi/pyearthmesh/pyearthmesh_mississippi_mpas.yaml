@@ -114,31 +114,51 @@ paths:
     default: ./data/naturalearth_land.geojson
 
 # Backend tuning parameters and spacing field flags for JIGSAW
+# Note on feature flags:
+#   - iFlag_geom_*: enforces hard geometry constraints (nodes/edges/polygons in
+#     geom.msh). Aligns triangle edges with features, but dense or sharp angles
+#     can create obtuse triangles and inverted Voronoi dual cells.
+#   - iFlag_spac_*: refines target cell size in the spacing raster (spac.msh)
+#     without hard edge constraints. Safer for dual-mesh topology.
 jigsaw:
+  # Execution and HPC job settings
   standalone: true                                # Run standalone generator without external wrapper
-  create_directory: true                          # Auto-create case subfolder in workspace
-  hours: 3                                        # SLURM walltime allocation (hours)
-  slurm: cpu_single                               # SLURM partition or queue name
-  ncolumn_space: 3600                             # Spacing raster longitudinal grid cells (0.1 deg)
-  nrow_space: 1800                                # Spacing raster latitudinal grid cells (0.1 deg)
-  dhdx_lim: 0.12                                  # Smooth spacing gradient |dH/dx| (default 0.25)
-  optm_iter: 64                                   # Mesh optimization iterations (default 32)
-  optm_qlim: 0.95                                 # Mesh quality limit
-  optm_qtol: 1.0e-5                               # Optimization convergence tolerance
-  hfun_hmin: 2.0                                  # Minimum spacing floor (km) to prevent tiny/zero-length edges
-  iFlag_geom: true                                # Build boundary geometry file (.msh)
-  iFlag_spac: true                                # Build spacing field raster (.msh)
-  iFlag_spac_ocean: true                          # Apply ocean spacing constraint
-  iFlag_spac_land: true                           # Apply land spacing constraint
-  iFlag_geom_river_network: true                  # Enforce river network feature constraints
-  iFlag_spac_river_network: true                  # Enforce river network resolution refinement
-  iFlag_geom_lake_boundary: false                 # Enforce lake boundary feature constraints
-  iFlag_spac_lake_boundary: false                 # Enforce lake boundary resolution refinement
-  iFlag_geom_watershed_boundary: false            # Watershed boundary geometry
-  iFlag_spac_watershed_boundary: true             # Refine watershed divide boundaries
-  iFlag_geom_coastline: false                     # Coastline geometry
-  iFlag_spac_coastline: true                      # Refine coastline transition zone
-  iFlag_geom_dam: false                           # Dam geometry
-  iFlag_spac_dam: false                           # Dam spacing
-  iFlag_geom_city: false                          # City geometry
-  iFlag_spac_city: false                          # City spacing
+  create_directory: true                          # Auto-create case subfolder (tmp/, out/) in workspace
+  hours: 3                                        # SLURM walltime allocation (hours) when run_on_hpc=true
+  slurm: cpu_single                               # SLURM partition/queue name when run_on_hpc=true
+
+  # Spacing raster h(x) resolution (global lon/lat grid fed to jigsawpy.cmd.marche)
+  #   3600 x 1800 = 0.1 deg (~11.1 km eq); fast, coarse (~2x wider than a 5 km river mask)
+  #   7200 x 3600 = 0.05 deg (~5.6 km eq); tighter corridor, ~4x memory/runtime
+  #   8640 x 4320 = 0.0417 deg (~4.6 km eq); 1:1 match with 5 km river_network_mask.tif
+  ncolumn_space: 3600                             # Longitudinal cells in global spacing raster
+  nrow_space: 1800                                # Latitudinal cells in global spacing raster
+
+  # Spacing gradient and mesh optimization controls
+  dhdx_lim: 0.12                                  # Max spacing gradient |dH/dx| enforced by marche() (lower = smoother transitions, more cells; default 0.25)
+  optm_iter: 64                                   # Max optimization iterations per mesh pass (higher improves triangle quality & reduces obtuse angles; default 32)
+  optm_qlim: 0.95                                 # Target element quality threshold (0..1; higher pushes harder for equilateral triangles)
+  optm_qtol: 1.0e-5                               # Optimization convergence tolerance (stop when quality gain < optm_qtol)
+  hfun_hmin: 2.0                                  # Minimum allowed spacing floor (km) to prevent tiny/zero-length edges (set >= river_network_km to match river spacing)
+
+  # Master switches for building JIGSAW input files
+  iFlag_geom: true                                # Build tmp/geom.msh with any enabled iFlag_geom_* feature constraints
+  iFlag_spac: true                                # Build tmp/spac.msh and run marche() to smooth target spacing field
+
+  # Background land/ocean spacing field flags
+  iFlag_spac_ocean: true                          # Apply resolutions.ocean_km spacing over ocean cells (requires coastline raster)
+  iFlag_spac_land: true                           # Apply resolutions.land_km baseline spacing over land cells
+
+  # Feature constraint (geom) and refinement (spac) flags
+  iFlag_geom_river_network: true                  # Enforce river polylines as hard edges in geom.msh (disable if base_mesh.nc has negative areaCell / bad Euler)
+  iFlag_spac_river_network: true                  # Refine spacing to resolutions.river_network_km along river_network_raster
+  iFlag_geom_lake_boundary: false                 # Enforce lake polygons as hard edges in geom.msh
+  iFlag_spac_lake_boundary: false                 # Refine spacing to resolutions.lake_boundary_km along lake_boundary_raster
+  iFlag_geom_watershed_boundary: false            # Enforce watershed divide polygon as hard edges in geom.msh (currently disabled in run_jigsaw.py)
+  iFlag_spac_watershed_boundary: true             # Refine spacing to resolutions.watershed_boundary_km along watershed_boundary_raster
+  iFlag_geom_coastline: false                     # Enforce coastline polygon as hard edges in geom.msh
+  iFlag_spac_coastline: true                      # Refine spacing to resolutions.coastline_km along coastline_raster
+  iFlag_geom_dam: false                           # Enforce dam point locations as hard nodes in geom.msh
+  iFlag_spac_dam: false                           # Refine spacing around dam locations
+  iFlag_geom_city: false                          # Enforce city point locations as hard nodes in geom.msh
+  iFlag_spac_city: false                          # Refine spacing around city locations
