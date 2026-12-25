@@ -28,7 +28,6 @@ flags:
   elevation_profile: true
   stream_burning_topology: true
   save_elevation: true
-  use_mesh_dem: false
 paths:
   workspace_input: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data/input
   workspace_output: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/codes/mississippi/data

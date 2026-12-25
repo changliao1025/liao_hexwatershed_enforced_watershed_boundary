@@ -1,0 +1,46 @@
+# ==============================================================================
+# PyHexWatershed Case Specification: Mississippi River (mississippi) MPAS Mesh (YAML)
+# ==============================================================================
+# Top-level watershed modeling configuration. Flowline, basin, and mesh/JIGSAW
+# settings are reused from ../pyflowline/pyflowline_mississippi_mpas.yaml.
+# ==============================================================================
+
+workflow:
+  model: pyhexwatershed                         # Model engine: pyhexwatershed
+  mesh_type: mpas                               # Target mesh family: mpas
+  case_index: 1                                 # Simulation run index
+  date: "20261224"                              # Simulation date (YYYYMMDD)
+  job: hexwatershed                             # Job name
+  region: mississippi                           # Study region name
+
+resolutions:
+  breach_threshold: 10.0                        # Breach depression threshold
+  missing_value_dem: -9999.0                    # DEM no-data missing value
+
+flags:
+  simulation: true                              # Enable simulation execution pipeline
+  visualization: false                          # Enable map visualization output
+  stream_burning_topology: true                 # Stream burning topological relationship
+  save_elevation: true                          # Export elevation results
+  elevation_profile: true                       # Calculate elevation profiles
+  resample_method: 2                            # Resampling method index
+  force_watershed_boundary: true                # Burn whole-basin watershed boundary into mesh
+  endorheic_lake: false                         # Exorheic basin draining to ocean
+  user_provided_binary: true                    # Use user-provided hexwatershed binary
+
+paths:
+  workspace_output:
+    Darwin: /Users/changliao/scratch/04model/pyhexwatershed/mississippi
+    Linux: /data2/share/liaochang/04model/hexwatershed/mississippi
+    Windows: C:/scratch/04model/pyhexwatershed/mississippi
+    default: ./output
+  hexwatershed_bin:
+    Darwin: /Users/changliao/workspace/cplus/hexwatershed/bin/hexwatershed
+    Linux: /public/home/liaochang/workspace/cplus/hexwatershed/bin/hexwatershed
+    default: /Users/changliao/workspace/cplus/hexwatershed/bin/hexwatershed
+  dem:
+    Darwin: /Users/changliao/scratch/00raw/hydrology/hydrosheds/hydrosheds/na_dem_3s/na_dem_3s.tif                                       # Set Mississippi DEM raster path before running elevation assignment
+    Linux: /data2/share/liaochang/00raw/hydrology/hydrosheds/hydrosheds/na_dem_3s/na_dem_3s.tif
+    Windows: ""
+    default: ""
+  flowline: ../pyflowline/pyflowline_mississippi_mpas.yaml   # Reuses basins + pyearthmesh YAML

@@ -28,3 +28,8 @@
       Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
       default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
     flowline_topo: ""                           # River topology table (optional)
+    watershed_boundary:
+      Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+      Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+      Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+      default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson

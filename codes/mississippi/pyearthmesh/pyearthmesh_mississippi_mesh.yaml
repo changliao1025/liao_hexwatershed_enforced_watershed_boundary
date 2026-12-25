@@ -1,55 +1,60 @@
 # ==============================================================================
-# Tier 1 Specification: Variable-Resolution MPAS Unstructured Mesh Workflow
-#
-# This YAML specification drives variable-resolution spherical Voronoi / Delaunay
-# mesh generation using JIGSAW. The two-tier compiler maps these human-readable
-# resolutions and feature flags directly into native MPASCase parameters and
-# JIGSAW spacing/geometry field generators.
+# PyEarthMesh Specification: Mississippi River (mississippi) MPAS Mesh (YAML)
+# ==============================================================================
+# Unified variable-resolution spherical Voronoi / Delaunay MPAS mesh
+# configuration (JIGSAW backend), usable directly by pyearthmesh
+# (create_mpas_mesh.py) or referenced via paths.mesh from pyflowline.
 # ==============================================================================
 
 # High-level workflow orchestration and execution targets
 workflow:
-  date: "20261218"                                # Simulation / run date (YYYYMMDD)
-  mesh_type: mpas                                 # Target mesh family (MPAS / JIGSAW)
-  case_index: 6                                   # Case index number
-  model: jigsaw                                   # Core mesh generation backend
-  debug: true                                     # Enable verbose diagnostic logging
-  largest_outlets: 1                             # Retain top N largest basin outlets
-  run_on_hpc: false                               # Set true to generate SLURM batch job scripts
+  mesh_type: mpas                               # Target mesh family (MPAS / JIGSAW)
+  case_index: 1                                 # Simulation run index
+  date: "20261224"                              # Simulation date (YYYYMMDD)
+  model: jigsaw                                 # Core mesh generation backend
+  job: mpas                                     # Job name
+  region: mississippi                           # Study region name
+  standalone: true                              # Standalone case execution
+  run_on_hpc: false                             # Set true to generate SLURM batch job scripts
+  debug: false                                  # Enable verbose diagnostic logging
 
-# Multi-scale target cell resolutions (in kilometers)
+# Multi-scale target cell resolutions
 resolutions:
-  ocean_km: 100                                   # Coarse open ocean resolution
-  land_km: 30.0                                   # Base land surface resolution
-  river_network_km: 5                             # Refined river corridor resolution
-  coastline_km: 5                                # Near-shore transition resolution
-  lake_boundary_km: 10                             # Lake perimeter refinement
-  watershed_boundary_km: 10                        # Watershed divide refinement
+  degree: 0.05                                  # Resolution in degrees (~5 km)
+  meter: 5000.0                                 # High-resolution corridor spacing (5 km)
+  ocean_km: 100.0                               # Coarse open ocean resolution (km)
+  land_km: 50.0                                 # Base land surface resolution (km)
+  river_network_km: 5.0                         # Refined river corridor resolution (km)
+  coastline_km: 10.0                            # Near-shore transition resolution (km)
+  lake_boundary_km: 5.0                         # Lake perimeter refinement (km)
+  watershed_boundary_km: 5.0                    # Watershed divide refinement (km)
 
 # Geographic domain extents (Mississippi River Basin)
 region:
   bbox:
-    left: -113.9333                               # Western bounding longitude
-    right: -77.8417                               # Eastern bounding longitude
-    bottom: 29.0873                               # Southern bounding latitude
-    top: 50.6421                                  # Northern bounding latitude
+    left: -113.9333                             # Western bounding longitude
+    right: -77.8417                             # Eastern bounding longitude
+    bottom: 29.0873                             # Southern bounding latitude
+    top: 50.6421                                # Northern bounding latitude
 
 # Mesh generation and boundary flags
 flags:
-  global: false                                   # Regional mesh constrained to basin boundary
-  mesh_boundary: true                             # Crop global mesh using vector basin boundary
-  save_mesh: true                                 # Export mesh to GeoJSON/disk
-  visualization: false                            # Enable map visualization output
-  rotation: false                                 # Grid orientation rotation
+  create_mesh: true                             # Generate mesh geometry
+  save_mesh: true                               # Export mesh to GeoJSON/disk
+  mesh_boundary: true                           # Crop global mesh using vector basin boundary
+  global: false                                 # Regional mesh constrained to basin boundary
+  rotation: false                               # Grid orientation rotation
+  visualization: false                          # Enable map visualization output
+  run_jigsaw: true                              # Rerun JIGSAW mesh generator even if MPAS mesh NetCDF exists
 
 # Cross-platform dataset and workspace paths
 paths:
-  input_workspace:
+  workspace_input:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
     Linux: /public/home/liaochang/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
     Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
     default: /public/home/liaochang/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input
-  output_workspace:
+  workspace_output:
     Darwin: /Users/changliao/scratch/04model/pyearthmesh/mississippi
     Linux: /data2/share/liaochang/04model/pyearthmesh/mississippi
     Windows: D:/scratch/04model/pyearthmesh/mississippi
@@ -59,8 +64,13 @@ paths:
     Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
     Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+  spatial_reference:
+    Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
+    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
+    default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
   river_network_vector:
-    Darwin: /Users/changliao/scratch/04model/pyflowline/mississippi/pyflowline20261220005/00000001/flowline_simplified.geojson
+    Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
     Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
     Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
@@ -100,7 +110,7 @@ paths:
   naturalearth_land:
     Darwin: /Users/changliao/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.parquet
     Linux: /public/home/liaochang/data/hexwatershed/global/coastline/land_ocean_mask_naturalearth.geojson
-    Windows: D:/data/modeldata/hexwatershed/global/vector/naturalearth_land.geojson
+    Windows: D:/data/hexwatershed/global/vector/naturalearth_land.geojson
     default: ./data/naturalearth_land.geojson
 
 # Backend tuning parameters and spacing field flags for JIGSAW
@@ -111,7 +121,7 @@ jigsaw:
   slurm: cpu_single                               # SLURM partition or queue name
   ncolumn_space: 3600                             # Spacing raster longitudinal grid cells (0.1 deg)
   nrow_space: 1800                                # Spacing raster latitudinal grid cells (0.1 deg)
-  dhdx_lim: 0.08                                  # Smooth spacing gradient |dH/dx| (default 0.25)
+  dhdx_lim: 0.12                                  # Smooth spacing gradient |dH/dx| (default 0.25)
   optm_iter: 64                                   # Mesh optimization iterations (default 32)
   optm_qlim: 0.95                                 # Mesh quality limit
   optm_qtol: 1.0e-5                               # Optimization convergence tolerance
