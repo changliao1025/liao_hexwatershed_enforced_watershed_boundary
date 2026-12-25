@@ -46,12 +46,6 @@ def main() -> None:
         help="Generate flowline/mesh visualization map if cartopy/matplotlib is available",
     )
     parser.add_argument(
-        "--resolution-meter",
-        type=float,
-        default=None,
-        help="Override mesh resolution in meters",
-    )
-    parser.add_argument(
         "--case-index",
         type=int,
         default=None,
@@ -70,8 +64,6 @@ def main() -> None:
     logger.info("Step 1: Loading configuration from: %s", sFilename_workflow)
 
     overrides = {}
-    if args.resolution_meter is not None:
-        overrides["resolution_meter"] = args.resolution_meter
     if args.case_index is not None:
         overrides["case_index"] = args.case_index
 

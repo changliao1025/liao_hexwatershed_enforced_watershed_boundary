@@ -42,4 +42,4 @@ paths:
     Windows: C:/scratch/04model/pyflowline/mississippi
     default: /data2/share/liaochang/04model/pyflowline/mississippi
   basins: ./pyflowline_mississippi_basins.yaml  # Child basin specification file
-  mesh_configuration: ../pyearthmesh/pyearthmesh_mississippi_mesh.yaml  # Standalone PyEarthMesh specification file
+  mesh_configuration: ../pyearthmesh/pyearthmesh_mississippi_mpas.yaml  # Standalone PyEarthMesh specification file
