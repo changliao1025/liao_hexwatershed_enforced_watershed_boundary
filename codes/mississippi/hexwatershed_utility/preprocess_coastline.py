@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate coastline vector and raster masks in data/coastline/ for Qinghaihu MPAS mesh."""
+"""Generate coastline vector and raster masks in data/coastline/ for MPAS mesh."""
 
 from __future__ import annotations
 

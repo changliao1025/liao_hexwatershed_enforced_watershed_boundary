@@ -7,10 +7,10 @@ from pyearth.toolbox.conversion.convert_vector_to_global_raster import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = PROJECT_ROOT / "data" / "river"
+DATA_DIR = PROJECT_ROOT / "data" / "mississippi"
 OUTPUT_DIR = PROJECT_ROOT / "data" / "mississippi" / "input" / "river"
 
-sFilename_raw = "/Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson"
+sFilename_raw = "/public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson"
 river_network_km = 5
 
 

@@ -9,11 +9,11 @@ from pyearthriver.formats.export_flowline import export_flowline_to_vector
 from pyflowline.formats.convert_flowline_to_vector import convert_flowline_to_vector
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = PROJECT_ROOT / "data" / "river"
-OUTPUT_DIR = PROJECT_ROOT / "data" / "output" / "river"
+DATA_DIR = PROJECT_ROOT / "data" / "mississippi"
+OUTPUT_DIR = PROJECT_ROOT / "data"/ "mississippi" / "output" / "watershed_boundary"
 
 watershed_boundary_km = 5
-sFilename_raw = "/Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary.geojson"
+sFilename_raw = "/public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson"
 
 
 def main() -> None:
