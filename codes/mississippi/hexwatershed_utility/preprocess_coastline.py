@@ -1,64 +1,68 @@
 #!/usr/bin/env python3
-"""Generate coastline vector and raster masks in data/coastline/ for MPAS mesh."""
+"""Download and export a base Natural Earth land-ocean mask for offline HPC runs.
+
+Run this script on a machine with internet access, then copy the generated file
+to the HPC and reference it via ``paths.naturalearth_land`` in your
+``pyearthmesh`` YAML configuration. ``pyearthmesh`` will handle all remaining
+mesh-resolution coastline preprocessing, river reconciliation, and rasterization
+offline.
+"""
 
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
-from pyearthmesh.utility.coastline.preprocess import (
-    preprocess_coastline_and_land_ocean_mask,
+from pyearth.toolbox.data.ocean.define_land_ocean_mask import (
+    create_land_ocean_vector_mask_naturalearth,
 )
 
 
 def main() -> None:
     repo_root = Path(__file__).resolve().parents[3]
-    default_data_dir = repo_root / "data" / "mississippi" / "input"
+    default_output = (
+        repo_root
+        / "data"
+        / "mississippi"
+        / "input"
+        / "coastline"
+        / "land_ocean_mask_naturalearth.parquet"
+    )
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-workspace",
+        "-o",
+        "--output",
         type=Path,
-        default=default_data_dir,
-        help="Base data directory (writes under <output-workspace>/coastline/...)",
+        default=default_output,
+        help="Output vector path (.parquet or .geojson)",
     )
     parser.add_argument(
-        "--ocean-km", type=float, default=100.0, help="Ocean resolution (km)"
-    )
-    parser.add_argument(
-        "--land-km", type=float, default=10, help="Land resolution (km)"
-    )
-    parser.add_argument(
-        "--coastline-km", type=float, default=5, help="Coastline resolution (km)"
-    )
-    parser.add_argument(
-        "--naturalearth-resolution",
+        "-r",
+        "--resolution",
         default="110m",
         choices=["110m", "50m", "10m"],
-        help="Natural Earth coastline resolution",
+        help="Natural Earth coastline resolution (default: 110m)",
     )
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Recompute even if cached coastline files exist",
+        help="Overwrite output file if it already exists",
     )
     args = parser.parse_args()
 
-    result = preprocess_coastline_and_land_ocean_mask(
-        output_workspace=str(args.output_workspace),
-        ocean_km=args.ocean_km,
-        land_km=args.land_km,
-        coastline_km=args.coastline_km,
-        naturalearth_resolution=args.naturalearth_resolution,
-        reconcile_rivers=False,
-        rasterize=True,
-        force=args.force,
-    )
+    output_path = args.output.resolve()
+    if output_path.exists() and not args.force:
+        print(f"Natural Earth land mask already exists: {output_path}")
+        print("Use --force to regenerate.")
+        return
 
-    print("Coastline preprocessing completed:")
-    print(f"  coastline_vector: {result['coastline_vector']}")
-    print(f"  coastline_raster: {result['coastline_raster']}")
-    print(f"  grid: {result['ncolumn_space']} x {result['nrow_space']}")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    create_land_ocean_vector_mask_naturalearth(
+        str(output_path),
+        sResolution_coastal=args.resolution,
+    )
+    print(f"Saved Natural Earth ({args.resolution}) land mask -> {output_path}")
 
 
 if __name__ == "__main__":
