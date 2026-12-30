@@ -26,10 +26,10 @@ def main() -> None:
         "--ocean-km", type=float, default=100.0, help="Ocean resolution (km)"
     )
     parser.add_argument(
-        "--land-km", type=float, default=12.5, help="Land resolution (km)"
+        "--land-km", type=float, default=10, help="Land resolution (km)"
     )
     parser.add_argument(
-        "--coastline-km", type=float, default=8, help="Coastline resolution (km)"
+        "--coastline-km", type=float, default=5, help="Coastline resolution (km)"
     )
     parser.add_argument(
         "--naturalearth-resolution",

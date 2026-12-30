@@ -8,8 +8,8 @@
 workflow:
   model: pyhexwatershed                         # Model engine: pyhexwatershed
   mesh_type: mpas                               # Target mesh family: mpas
-  case_index: 1                                 # Simulation run index
-  date: "20261224"                              # Simulation date (YYYYMMDD)
+  case_index: 4                                 # Simulation run index
+  date: "20261229"                              # Simulation date (YYYYMMDD)
   job: hexwatershed                             # Job name
   region: mississippi                           # Study region name
 

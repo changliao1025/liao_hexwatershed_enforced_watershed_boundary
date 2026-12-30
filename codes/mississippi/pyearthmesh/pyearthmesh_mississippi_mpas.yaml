@@ -24,7 +24,7 @@ resolutions:
   meter: 5000.0                                 # High-resolution corridor spacing (5 km)
   ocean_km: 100.0                               # Coarse open ocean resolution (km)
   land_km: 50.0                                 # Base land surface resolution (km)
-  river_network_km: 5.0                         # Refined river corridor resolution (km)
+  river_network_km: 4.0                         # Refined river corridor resolution (km)
   coastline_km: 10.0                            # Near-shore transition resolution (km)
   lake_boundary_km: 5.0                         # Lake perimeter refinement (km)
   watershed_boundary_km: 5.0                    # Watershed divide refinement (km)
@@ -42,10 +42,20 @@ flags:
   create_mesh: true                             # Generate mesh geometry
   save_mesh: true                               # Export mesh to GeoJSON/disk
   mesh_boundary: true                           # Crop global mesh using vector basin boundary
+  land_ocean_mask: true                         # Enable coastline / land-ocean mask preprocessing
+  preprocess_coastline: true                    # Preprocess coastline vector and raster buffer
   global: false                                 # Regional mesh constrained to basin boundary
   rotation: false                               # Grid orientation rotation
   visualization: false                          # Enable map visualization output
-  run_jigsaw: true                              # Rerun JIGSAW mesh generator even if MPAS mesh NetCDF exists
+  run_jigsaw: false                              # Rerun JIGSAW mesh generator even if MPAS mesh NetCDF exists
+
+# Step-2 mesh-resolution feature conditioning & rasterization (owned by pyearthmesh)
+preprocessing:
+  remove_internal_rings: true                   # Remove interior lakes/holes from land mask
+  reconcile_rivers: true                        # Extend land mask across protruding river mouths
+  rasterize: true                               # Rasterize coastline mask with antimeridian fix
+  raster_buffer_pixel: 1                        # Raster coastal buffer width in pixels (minimum: 1)
+  keep_intermediate: true                       # Retain intermediate artifacts in cache workspace
 
 # Cross-platform dataset and workspace paths
 paths:
@@ -59,6 +69,11 @@ paths:
     Linux: /data2/share/liaochang/04model/pyearthmesh/mississippi
     Windows: D:/scratch/04model/pyearthmesh/mississippi
     default: ./output
+  mpas_mesh_netcdf:                             # Pre-generated MPAS mesh NetCDF (e.g., invert_mesh.nc) reused when flags.run_jigsaw is false
+    Darwin: /Users/changliao/scratch/04model/pyhexwatershed/mississippi/pyhexwatershed20261229001/jigsaw/out/invert_mesh.nc
+    Linux: ""
+    Windows: ""
+    default: ""
   mesh_boundary:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
@@ -74,33 +89,17 @@ paths:
     Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
     Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/mississippi_rivers_opt1_simplified.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/mississippi_rivers_opt1_simplified.geojson
-  river_network_raster:
-    Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/river_network_mask.tif
-    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/river_network_mask.tif
-    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/river/river_network_mask.tif
-    default: /public/home/liaochang/data/hexwatershed/mississippi/raster/river_network_mask.tif
   lake_boundary_vector: ""
-  lake_boundary_raster: ""
   watershed_boundary_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
     Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/watershed_boundary.geojson
-  watershed_boundary_raster:
-    Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary_mask.tif
-    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/watershed_boundary_mask.tif
-    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/watershed_boundary/watershed_boundary_mask.tif
-    default: /public/home/liaochang/data/hexwatershed/mississippi/raster/watershed_boundary_mask.tif
   coastline_vector:
     Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
     Linux: /public/home/liaochang/data/hexwatershed/mississippi/vector/land_ocean_mask_wo_island_merged.geojson
     Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island_merged.geojson
     default: /public/home/liaochang/data/hexwatershed/mississippi/vector/land_ocean_mask_wo_island_merged.geojson
-  coastline_raster:
-    Darwin: /Users/changliao/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
-    Linux: /public/home/liaochang/data/hexwatershed/mississippi/raster/land_ocean_mask_wo_island.tif
-    Windows: C:/workspace/python/liao_hexwatershed_enforced_watershed_boundary/data/mississippi/input/coastline/8.0E+03_1.0E+11/land_ocean_mask_wo_island.tif
-    default: /public/home/liaochang/data/hexwatershed/mississippi/raster/land_ocean_mask_wo_island.tif
   region_geometry:
     Darwin: /Users/changliao/data/hexwatershed/global/vector/region.geojson
     Linux: /public/home/liaochang/data/hexwatershed/global/vector/region.geojson
@@ -139,7 +138,7 @@ jigsaw:
   optm_iter: 64                                   # Max optimization iterations per mesh pass (higher improves triangle quality & reduces obtuse angles; default 32)
   optm_qlim: 0.95                                 # Target element quality threshold (0..1; higher pushes harder for equilateral triangles)
   optm_qtol: 1.0e-5                               # Optimization convergence tolerance (stop when quality gain < optm_qtol)
-  hfun_hmin: 2.0                                  # Minimum allowed spacing floor (km) to prevent tiny/zero-length edges (set >= river_network_km to match river spacing)
+  hfun_hmin: 0.5                                  # Minimum allowed spacing floor (km) to prevent tiny/zero-length edges (keep <= finest dResolution_*)
 
   # Master switches for building JIGSAW input files
   iFlag_geom: true                                # Build tmp/geom.msh with any enabled iFlag_geom_* feature constraints

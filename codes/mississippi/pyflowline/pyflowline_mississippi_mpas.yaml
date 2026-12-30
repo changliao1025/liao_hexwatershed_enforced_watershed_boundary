@@ -3,13 +3,13 @@
 # ==============================================================================
 # Case-level orchestration config. Basin definitions live in
 # pyflowline_mississippi_basins.yaml and mesh/JIGSAW settings live in
-# ../pyearthmesh/pyearthmesh_mississippi_mesh.yaml.
+# ../pyearthmesh/pyearthmesh_mississippi_mpas.yaml.
 # ==============================================================================
 
 workflow:
   model: pyflowline                             # Model engine: pyflowline
   mesh_type: mpas                               # Target mesh family: mpas
-  case_index: 1                                 # Simulation run index
+  case_index: 12                                 # Simulation run index
   date: "20261225"                              # Simulation date (YYYYMMDD)
   job: mpas                                     # Job name
   region: mississippi                           # Study region name
@@ -18,17 +18,16 @@ workflow:
 
 resolutions:
   small_river_threshold: 5000.0                 # River reach length threshold for pruning (m)
-  river_network_km: 5.0                         # Used for min edge length at confluences (5 km)
 
 flags:
   simulation: true                              # Enable simulation execution pipeline
   visualization: false                          # Enable map visualization output
-  simplification: true                          # Simplify river geometry
-  create_mesh: true                             # Create mesh from river network
-  enforce_min_edge_length: true                 # Enforce min edge length at confluences (uses river_network_km)
+  simplification: true                          # Simplify river geometry (mesh-independent Step 1)
+  create_mesh: true                             # Create mesh from simplified river network (Step 2 via pyearthmesh)
   intersect: true                               # Intersect river reaches with mesh cells
   flowline: true                                # Enable river flowline processing
   multiple_outlet: false                        # Single main basin outlet
+  force_watershed_boundary: true                # Burn whole-basin watershed boundary into mesh
 
 paths:
   workspace_input:
